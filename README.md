@@ -8,7 +8,7 @@ Aplikasi mobile jadwal konser internasional di Indonesia 2025-2027. Versi mobile
 
 ## Features
 
-- 78 konser (sync dari web repo)
+- 86 konser (disalin dari repo web)
 - Status Confirmed / Rumor / Dibatalkan / Past dengan image dari web
 - Home: carousel, stats, search (debounced), filter genre/status, sort
 - Detail: countdown, info lengkap, Google Maps, Google Calendar, Spotify
@@ -72,7 +72,7 @@ src/
   eas update --branch preview --message "pesan" --environment preview
   ```
   `runtimeVersion` memakai kebijakan `appVersion` (saat ini 1.2.0), jadi APK 1.1.0 tidak menerima update dari versi ini.
-- **Data konser** ada di `src/data/concerts.ts`, disalin dari `app.js` repo web. Salin ulang setiap web diperbarui, lalu jalankan `eas update`.
+- **Data konser** ada di `src/data/concerts.ts`, disalin dari `app.js` repo web. Setelah web diperbarui: `npm run sync`, `npx tsc --noEmit`, lalu `eas update`. Skrip ada di `scripts/sync-from-web.js` dan hanya menimpa `CONCERTS` dan `ARTIST_IMAGES`.
 
 ## License
 
