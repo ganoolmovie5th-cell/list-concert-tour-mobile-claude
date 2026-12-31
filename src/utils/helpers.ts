@@ -1,10 +1,9 @@
 import { Concert, SortOption, FilterType } from '../types';
 export function makeUID(prefix: string): string { return prefix + Math.random().toString(36).slice(2) + Date.now().toString(36); }
-export const TODAY = new Date();
 // Hari terakhir konser: endDate (jika tanggal tidak berurutan) atau rawDate + (jumlah tanggal - 1) hari
 export const lastDay = (c: Concert) => c.endDate ?? new Date(c.rawDate.getTime() + Math.max(0, c.dates.length - 1) * 86400000);
 // Lewat = hari terakhir sudah berakhir (24.00 WIB = 17.00 UTC). Konser dibatalkan tidak pernah mendatang.
-export const isPast = (c: Concert) => c.confirmStatus === 'cancelled' || lastDay(c).getTime() + 17 * 3600000 < TODAY.getTime();
+export const isPast = (c: Concert) => c.confirmStatus === 'cancelled' || lastDay(c).getTime() + 17 * 3600000 < Date.now();
 export const isUpcoming = (c: Concert) => !isPast(c);
 export const fmtCount = (n: number) => n >= 1000 ? (n/1000).toFixed(1).replace('.0','')+'k' : String(n);
 export function buildWaHref(contact: string): string | null {
@@ -55,5 +54,5 @@ export const getGoogleCalendarUrl = (c: Concert) => {
   if (c.confirmStatus==='rumor') return null;
   const s = c.rawDate.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   const e = new Date(c.rawDate.getTime()+3*3600000).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('🎵 '+c.artist+' Live in Jakarta')}&dates=${s}/${e}&location=${encodeURIComponent(c.venue+', '+c.city)}&sf=true&output=xml`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('🎵 '+c.artist+' Live in '+c.city.split(',').pop()!.trim())}&dates=${s}/${e}&location=${encodeURIComponent(c.venue+', '+c.city)}&sf=true&output=xml`;
 };

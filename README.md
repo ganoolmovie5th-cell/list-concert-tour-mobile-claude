@@ -81,5 +81,8 @@ MIT
 ## QA
 
 ```bash
+npm test
 ./node_modules/.bin/tsc --noEmit
 ```
+
+Tes helpers (`src/utils/helpers.test.ts`). `isPast` memakai `Date.now()` setiap panggilan. `npm test` memakai `TZ=Asia/Jakarta`.
